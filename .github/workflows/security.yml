@@ -27,10 +27,10 @@ jobs:
 
   semgrep:
     runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Semgrep
+        run: pipx install semgrep==1.189.0
       - run: semgrep ci
         env:
           SEMGREP_RULES: "p/default p/secrets p/typescript p/owasp-top-ten"
