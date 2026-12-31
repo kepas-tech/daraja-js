@@ -19,3 +19,10 @@ trustPolicyIgnoreAfter: 525600
 ignoredBuiltDependencies:
   - esbuild
   - msw
+
+# Fixed versions for Dependabot alerts 35, 45, 46 and 47 (markdown-it) and 38 (brace-expansion).
+# Both come in through typedoc. markdown-it is exact because 14.4.0 fails trustPolicy no-downgrade.
+# Remove this block once a plain install resolves both to these versions or later without it.
+overrides:
+  markdown-it: 14.3.4
+  brace-expansion: ^5.1.6
