@@ -7,6 +7,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 9
+    # msw 3 needs Node 22.12. Remove when daraja-js drops Node 20.
+    ignore:
+      - dependency-name: "msw"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development
