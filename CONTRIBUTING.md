@@ -35,7 +35,7 @@ This appends a `Signed-off-by: Your Name <your@email>` trailer. The name and ema
    ```bash
    pnpm changeset
    ```
-5. Tests required. Unit tests are MSW-mocked; integration tests are `@integration`-tagged and sandbox-gated; property tests use fast-check.
+5. Tests required. Unit tests are MSW-mocked; integration tests are `@integration`-tagged and sandbox-gated.
 
 ## Local setup
 

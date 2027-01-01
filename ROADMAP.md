@@ -14,7 +14,7 @@ Roadmap discipline over feature sprawl. The per-release detail lives in
 - `pull.registerUrl` / `pull.query` (Daraja 3.0 backfill).
 - `generateSecurityCredential()` (RSA-PKCS1-v1.5).
 - Webhook signing + verification (`constructEvent` + async variant for Workers).
-- Phone / amount / timestamp / password primitives, property-tested.
+- Phone / amount / timestamp / password primitives, unit-tested.
 - Pluggable cross-process token cache (`tokenStore`) — **shipped v0.8.0**.
 - `qr.generate` (dynamic QR) — **shipped v0.7.0**.
 
