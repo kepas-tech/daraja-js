@@ -3,6 +3,19 @@ name: SBOM
 on:
   release:
     types: [published]
+  # A release made with GITHUB_TOKEN starts no workflow, so release.yml calls this one.
+  workflow_call:
+    inputs:
+      tag:
+        description: Tag of an existing release
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of an existing release, such as @kepas/daraja-js@1.6.3
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -10,15 +23,27 @@ permissions:
 jobs:
   sbom:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
     steps:
+      # action-gh-release would create a release for a tag that has none.
+      - name: Check that the release exists
+        run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
       - name: Generate CycloneDX SBOM with Syft
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           format: cyclonedx-json
           output-file: daraja-js.cdx.json
           artifact-name: daraja-js.cdx.json
+          upload-release-assets: false
       - name: Attach SBOM to release
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
+          tag_name: ${{ env.TAG }}
           files: daraja-js.cdx.json
+          fail_on_unmatched_files: true
